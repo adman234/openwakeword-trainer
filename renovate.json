@@ -4,7 +4,7 @@
     "local>adman234/renovate-config"
   ],
   "constraints": {
-    "python": "3.11"
+    "python": "3.15"
   },
   "constraintsFiltering": "strict",
   "packageRules": [
