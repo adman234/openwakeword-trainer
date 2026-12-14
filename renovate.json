@@ -13,6 +13,11 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["python"],
       "allowedVersions": "<3.12"
+    },
+    {
+      "description": "torch comes from the cu128 index (RTX 5060 Ti), which stops at 2.11. Raise this when a newer cu128 build exists.",
+      "matchPackageNames": ["torch"],
+      "allowedVersions": "<2.12"
     }
   ]
 }
