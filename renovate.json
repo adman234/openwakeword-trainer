@@ -3,13 +3,16 @@
   "extends": [
     "local>adman234/renovate-config"
   ],
+  "constraints": {
+    "python": "3.11"
+  },
+  "constraintsFiltering": "strict",
   "packageRules": [
     {
-      "description": "numpy 2.5 needs Python 3.12; the image is python:3.11. Lift this when the base image moves to 3.12",
-      "matchPackageNames": [
-        "numpy"
-      ],
-      "allowedVersions": "<2.5"
+      "description": "The image runs Python 3.11 (Dockerfile FROM). Move the image and constraints.python together, by hand, after a test build.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["python"],
+      "allowedVersions": "<3.12"
     }
   ]
 }
