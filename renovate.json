@@ -18,6 +18,11 @@
       "description": "torch comes from the cu128 index (RTX 5060 Ti), which stops at 2.11. Raise this when a newer cu128 build exists.",
       "matchPackageNames": ["torch"],
       "allowedVersions": "<2.12"
+    },
+    {
+      "description": "onnxruntime-gpu 1.27+ needs CUDA 13; the image has CUDA 12.8 from the cu128 torch, so GPU feature extraction falls back to CPU. Move together with torch.",
+      "matchPackageNames": ["onnxruntime-gpu"],
+      "allowedVersions": "<1.27"
     }
   ]
 }

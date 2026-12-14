@@ -3,7 +3,7 @@
 # Exact versions, matching the image published on 2026-10-19. Renovate proposes updates as pull requests.
 kokoro==0.9.4
 misaki[en]==0.9.4
-onnxruntime-gpu==1.32.0
+onnxruntime-gpu==1.26.0
 onnx==1.23.2
 numpy==2.4.6
 scipy==1.17.1
