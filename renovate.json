@@ -2,5 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>adman234/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "numpy 2.5 needs Python 3.12; the image is python:3.11. Lift this when the base image moves to 3.12",
+      "matchPackageNames": [
+        "numpy"
+      ],
+      "allowedVersions": "<2.5"
+    }
   ]
 }
