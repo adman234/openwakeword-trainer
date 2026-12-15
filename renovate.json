@@ -9,6 +9,12 @@
   "constraintsFiltering": "strict",
   "packageRules": [
     {
+      "description": "constraints.python above must match the image's Python. Change it by hand together with the Dockerfile FROM, not through Renovate.",
+      "matchDepTypes": ["tool-constraint"],
+      "matchPackageNames": ["python"],
+      "enabled": false
+    },
+    {
       "description": "The image runs Python 3.11 (Dockerfile FROM). Move the image and constraints.python together, by hand, after a test build.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["python"],
