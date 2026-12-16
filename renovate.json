@@ -29,6 +29,12 @@
       "description": "onnxruntime-gpu 1.27+ needs CUDA 13; the image has CUDA 12.8 from the cu128 torch, so GPU feature extraction falls back to CPU. Move together with torch.",
       "matchPackageNames": ["onnxruntime-gpu"],
       "allowedVersions": "<1.27"
+    },
+    {
+      "description": "Security PRs ignore allowedVersions, so they would still try torch versions the cu128 index does not have. Turn torch security PRs off; check torch advisories by hand when the cu128 index gets a newer build.",
+      "matchPackageNames": ["torch"],
+      "isVulnerabilityAlert": true,
+      "enabled": false
     }
   ]
 }
