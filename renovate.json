@@ -21,20 +21,16 @@
       "allowedVersions": "<3.12"
     },
     {
-      "description": "torch comes from the cu128 index (RTX 5060 Ti), which stops at 2.11. Raise this when a newer cu128 build exists.",
+      "description": "The image installs torch from the cu128 index (RTX 5060 Ti), not PyPI, so look versions up there. Otherwise Renovate (security PRs too) proposes versions that index does not have and the build fails. Change the URL together with TORCH_CUDA in the Dockerfile. extractVersion drops the +cu128 suffix.",
+      "matchDatasources": ["pypi"],
       "matchPackageNames": ["torch"],
-      "allowedVersions": "<2.12"
+      "registryUrls": ["https://download.pytorch.org/whl/cu128/"],
+      "extractVersion": "^(?<version>\\d+(?:\\.\\d+)+)"
     },
     {
       "description": "onnxruntime-gpu 1.27+ needs CUDA 13; the image has CUDA 12.8 from the cu128 torch, so GPU feature extraction falls back to CPU. Move together with torch.",
       "matchPackageNames": ["onnxruntime-gpu"],
       "allowedVersions": "<1.27"
-    },
-    {
-      "description": "Security PRs ignore allowedVersions, so they would still try torch versions the cu128 index does not have. Turn torch security PRs off; check torch advisories by hand when the cu128 index gets a newer build.",
-      "matchPackageNames": ["torch"],
-      "isVulnerabilityAlert": true,
-      "enabled": false
     }
   ]
 }
