@@ -9,15 +9,20 @@
   "constraintsFiltering": "strict",
   "packageRules": [
     {
+      "description": "numpy 2.5 needs Python 3.12; the image runs 3.11. Lift this together with Python.",
+      "matchPackageNames": ["numpy"],
+      "allowedVersions": "<2.5"
+    },
+    {
       "description": "constraints.python above must match the image's Python. Change it by hand together with the Dockerfile FROM, not through Renovate.",
       "matchDepTypes": ["tool-constraint"],
-      "matchPackageNames": ["python"],
+      "matchDepNames": ["python"],
       "enabled": false
     },
     {
       "description": "The image runs Python 3.11 (Dockerfile FROM). Move the image and constraints.python together, by hand, after a test build.",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["python"],
+      "matchDepNames": ["python"],
       "allowedVersions": "<3.12"
     },
     {
